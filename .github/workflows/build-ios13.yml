@@ -8,6 +8,14 @@ on:
       - 'v*-ios13'
   workflow_dispatch:
 
+# 同一分支只保留最新一次排队/构建，避免多次 push 占满 macOS 配额
+concurrency:
+  group: ios13-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15-intel
@@ -105,3 +113,19 @@ jobs:
           name: CyMusic-ios13.4-unsigned-ipa
           path: CyMusic-ios13.4-unsigned.ipa
           if-no-files-found: error
+
+      # artifact 下载要登录；顺手挂到 Release，公共仓库可匿名直接取
+      - name: Publish IPA to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="yusheng-drama-$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA:0:7}"
+          gh release create "$TAG" CyMusic-ios13.4-unsigned.ipa \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Yusheng 短剧 tab ($TAG)" \
+            --notes "自动构建产物（未签名 IPA）。来源 commit $GITHUB_SHA。含底栏「短剧」tab：榜单/搜索/详情/竖屏播放，数据走 drama-relay。" \
+            --latest=false
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/CyMusic-ios13.4-unsigned.ipa"
+          echo "### IPA 直链: $URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "RELEASE_IPA_URL=$URL" >> "$GITHUB_ENV"
