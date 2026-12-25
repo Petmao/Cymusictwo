@@ -299,7 +299,9 @@ const DramaPlayerScreen = () => {
 					</Pressable>
 				</View>
 				{ep?.free === false ? (
-					<Text style={styles.lockHint}>该集为后续剧集，游客态可能无法播放；可尝试下一集</Text>
+					<Text style={styles.lockHint}>
+						该集未开放官网片源，需在红果 App 内观看；可返回换一部剧
+					</Text>
 				) : null}
 			</View>
 		</View>

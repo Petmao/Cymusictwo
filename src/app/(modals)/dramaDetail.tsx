@@ -204,7 +204,9 @@ const DramaDetailScreen = () => {
 							选集{episodes.length ? ` · 共 ${episodes.length} 集` : ''}
 						</Text>
 						<Text style={[styles.freeHint, { color: colors.textMuted }]}>
-							前 {Math.min(freeHint, episodes.length || freeHint)} 集可直接播放
+							{freeHint > 0
+								? `前 ${Math.min(freeHint, episodes.length || freeHint)} 集可直接播放`
+								: '需在红果 App 内观看'}
 						</Text>
 					</View>
 
@@ -256,8 +258,9 @@ const DramaDetailScreen = () => {
 					)}
 
 					<Text style={[styles.footNote, { color: colors.textMuted }]}>
-						游客可直接播放前 {Math.min(freeHint, episodes.length || freeHint)} 集（官方网页端公开片源 360p）；
-						后续剧集需在红果 App 内观看。
+						{freeHint > 0
+							? `游客可直接播放前 ${Math.min(freeHint, episodes.length || freeHint)} 集（官方网页端公开片源 360p）；后续剧集需在红果 App 内观看。`
+							: '这部剧官网未开放公开片源，需在红果 App 内观看。'}
 					</Text>
 				</ScrollView>
 			) : null}
