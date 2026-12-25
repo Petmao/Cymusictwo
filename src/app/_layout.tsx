@@ -262,6 +262,35 @@ const RootNavigation = () => {
 				}}
 			/>
 			<Stack.Screen
+				name="(modals)/dramaDetail"
+				options={{
+					presentation: 'modal',
+					headerShown: false,
+					gestureEnabled: true,
+					gestureDirection: 'vertical',
+				}}
+			/>
+			<Stack.Screen
+				name="(modals)/dramaSearch"
+				options={{
+					presentation: 'modal',
+					headerShown: false,
+					gestureEnabled: true,
+					gestureDirection: 'vertical',
+				}}
+			/>
+			<Stack.Screen
+				name="(modals)/dramaPlayer"
+				options={{
+					presentation: 'fullScreenModal',
+					headerShown: false,
+					gestureEnabled: true,
+					gestureDirection: 'vertical',
+					animation: 'fade',
+					contentStyle: { backgroundColor: '#000000' },
+				}}
+			/>
+			<Stack.Screen
 				name="(modals)/videoPlayer"
 				options={{
 					presentation: 'fullScreenModal',

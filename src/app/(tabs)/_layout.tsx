@@ -119,6 +119,19 @@ const TabsNavigation = () => {
 						),
 					}}
 				/>
+				<Tabs.Screen
+					name="drama"
+					options={{
+						title: i18n.t('appTab.drama'),
+						tabBarIcon: ({ color, focused }) => (
+							<Ionicons
+								name={focused ? 'film' : 'film-outline'}
+								size={23}
+								color={color}
+							/>
+						),
+					}}
+				/>
 				{/* 收藏并入「我的」，路由保留但不在底栏出现 */}
 				<Tabs.Screen name="favorites" options={{ href: null }} />
 				<Tabs.Screen
